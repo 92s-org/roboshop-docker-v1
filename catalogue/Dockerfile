@@ -4,7 +4,7 @@ EXPOSE 8080
 WORKDIR /app
 COPY package.json ./
 COPY *.js ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
 ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
 CMD ["node", "server.js"]
 
